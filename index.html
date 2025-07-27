@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>طلب مهمة</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f7f7f7;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      direction: rtl;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      margin-top: 10px;
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    select, input, button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #008080;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #006666;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>نموذج طلب مهمة</h2>
+
+  <form id="taskForm">
+    <label for="person">من يطلب؟</label>
+    <select id="person" name="person" required>
+      <option value="">اختر الشخص</option>
+      <option value="أمي">أمي</option>
+      <option value="أختي الكبرى">أختي الكبرى</option>
+      <option value="أختي الصغرى">أختي الصغرى</option>
+      <option value="أخي">أخي</option>
+    </select>
+
+    <label for="task">نوع المهمة</label>
+    <select id="task" name="task" required>
+      <option value="">اختر المهمة</option>
+      <option value="الذهاب إلى السوبرماركت">الذهاب إلى السوبرماركت</option>
+      <option value="توصيلي للمول">توصيلي للمول</option>
+      <option value="استلام أوراق">استلام أوراق</option>
+      <option value="زيارة المستشفى">زيارة المستشفى</option>
+    </select>
+
+    <label for="location">الموقع</label>
+    <select id="location" name="location">
+      <option value="">اختر الموقع</option>
+      <option value="مول الرياض بارك">مول الرياض بارك</option>
+      <option value="البقالة القريبة">البقالة القريبة</option>
+      <option value="صيدلية الدواء">صيدلية الدواء</option>
+      <option value="مستشفى الحبيب">مستشفى الحبيب</option>
+    </select>
+
+    <label for="preferredTime">الوقت المقترح</label>
+    <input type="time" id="preferredTime" name="preferredTime" required>
+
+    <label for="maxTime">أقصى وقت (اختياري)</label>
+    <input type="time" id="maxTime" name="maxTime">
+
+    <label for="priority">درجة الأهمية</label>
+    <select id="priority" name="priority">
+      <option value="عادي">🟢 عادي</option>
+      <option value="مهم">🟡 مهم</option>
+      <option value="عاجل">🔴 عاجل</option>
+    </select>
+
+    <button type="submit">إرسال الطلب</button>
+  </form>
+
+  <script>
+    document.getElementById('taskForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const data = {
+        الشخص: document.getElementById('person').value,
+        المهمة: document.getElementById('task').value,
+        الموقع: document.getElementById('location').value,
+        "الوقت المقترح": document.getElementById('preferredTime').value,
+        "أقصى وقت": document.getElementById('maxTime').value,
+        "الأهمية": document.getElementById('priority').value
+      };
+
+      console.log("📥 طلب جديد:", data);
+      alert("✅ تم إرسال الطلب! سيتم مراجعته.");
+
+      // You can send `data` to an API in Sprint 1
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
